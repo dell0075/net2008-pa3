@@ -1,0 +1,57 @@
+---
+- name: Bootstrap Python
+  hosts: report
+  gather_facts: false
+
+  tasks:
+    - name: Install Python if missing
+      raw: test -e /usr/bin/python3 ||(apt-get update && apt-get install -y python3)
+      changed_when: false
+
+- name: Configure nginx
+  hosts: report
+
+  handlers:
+    - name: reload nginx
+      service:
+        name: nginx
+        state: reloaded
+
+  tasks:
+    - name: Read summary file
+      slurp:
+        src: /out/summary.json
+      register: summary_file
+
+    - name: Extract total requests
+      set_fact:
+        total_requests: >-
+          {{
+            (summary_file.content
+            | b64decode
+            | from_json).total_requests
+          }}
+
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Deploy site configuration
+      template:
+        src: site.conf.j2
+        dest: /etc/nginx/sites-enabled/default
+      notify: reload nginx
+
+    - name: Deploy homepage
+      template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+      notify: reload nginx
+
+    - name: Start nginx
+      service:
+        name: nginx
+        state: started
+        enabled: true
