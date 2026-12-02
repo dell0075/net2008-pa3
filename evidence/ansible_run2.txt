@@ -1,0 +1,32 @@
+
+PLAY [Bootstrap Python] ********************************************************
+
+TASK [Install Python if missing] ***********************************************
+ok: [pa3-report]
+
+PLAY [Configure nginx] *********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [pa3-report]
+
+TASK [Read summary file] *******************************************************
+ok: [pa3-report]
+
+TASK [Extract total requests] **************************************************
+ok: [pa3-report]
+
+TASK [Install nginx] ***********************************************************
+ok: [pa3-report]
+
+TASK [Deploy site configuration] ***********************************************
+ok: [pa3-report]
+
+TASK [Deploy homepage] *********************************************************
+ok: [pa3-report]
+
+TASK [Start nginx] *************************************************************
+ok: [pa3-report]
+
+PLAY RECAP *********************************************************************
+pa3-report                 : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
